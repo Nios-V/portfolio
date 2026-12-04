@@ -23,6 +23,9 @@ const en = {
     intro: "Building thoughtful software, solving complex problems and exploring new technologies.",
     scroll: "Scroll to explore",
   },
+  a11y: {
+    language: "Language",
+  },
 };
 
 const es: UI = {
@@ -39,6 +42,9 @@ const es: UI = {
     intro:
       "Construyendo software pensado, resolviendo problemas complejos y explorando nuevas tecnologías.",
     scroll: "Desplázate para explorar",
+  },
+  a11y: {
+    language: "Idioma",
   },
 };
 
