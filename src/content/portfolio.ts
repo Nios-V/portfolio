@@ -1,4 +1,4 @@
-export type Lang =  "en" | "es";
+export type Lang = "en" | "es";
 
 export const profile = {
   name: "Nicolás Cáceres",
@@ -36,7 +36,8 @@ const es: UI = {
   home: {
     kicker: "hola, mundo — soy",
     title: "Ingeniero de Software",
-    intro: "Construyendo software pensado, resolviendo problemas complejos y explorando nuevas tecnologías.",
+    intro:
+      "Construyendo software pensado, resolviendo problemas complejos y explorando nuevas tecnologías.",
     scroll: "Desplázate para explorar",
   },
 };
