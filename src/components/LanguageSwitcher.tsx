@@ -13,7 +13,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t.a11y.language}
-      className="flex items-center gap-1 rounded-full border border-neutral-700 p-0.5 font-mono text-xs"
+      className="flex items-center gap-1 rounded-full border border-border p-0.5 font-mono text-xs"
     >
       {OPTIONS.map((option) => {
         const active = option.value === lang;
@@ -25,8 +25,10 @@ export function LanguageSwitcher() {
             aria-label={option.name}
             aria-pressed={active}
             onClick={() => setLang(option.value)}
-            className={`rounded-full px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-neutral-100 ${
-              active ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-neutral-100"
+            className={`rounded-full px-2.5 py-1 transition-colors focus-visible:outline-secondary focus-visible:outline-neutral-100 ${
+              active
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {option.label}
