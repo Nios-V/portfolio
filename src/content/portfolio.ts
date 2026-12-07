@@ -2,6 +2,7 @@ export type Lang = "en" | "es";
 
 export const SECTIONS = ["home", "projects", "experience", "about", "contact"] as const;
 export type SectionId = (typeof SECTIONS)[number];
+export type Localized<T> = Record<Lang, T>;
 
 export const profile = {
   name: "Nicolás Cáceres",
@@ -10,6 +11,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/nicolascaceresparra/",
   handle: "~/nicolas",
   tools: ["TypeScript", "React", "Angular", "Node.js", ".NET", "Go", "PostgreSQL", "Docker"],
+  cvUrl: "",
 };
 
 export type UI = typeof en;
@@ -31,10 +33,20 @@ const en = {
   projects: {
     kicker: "01 / selected work",
     heading: "Things I've built",
+    problem: "Problem & context",
+    role: "My role",
+    decisions: "Technical decisions",
+    stack: "Stack",
+    architecture: "Architecture",
+    repo: "Repository",
+    demo: "Live demo",
   },
   experience: {
     kicker: "02 / the journey",
     heading: "Where I've worked",
+    responsibilities: "Responsibilities",
+    contributions: "Contributions",
+    present: "Present",
   },
   about: {
     kicker: "03 / beyond the code",
@@ -58,6 +70,11 @@ const en = {
   contact: {
     kicker: "04 / end of the dive",
     heading: "Let's build something together",
+    text: "You made it to the bottom of the sea. If you have an idea, a role or just a question, my inbox is open.",
+    bubble: "thanks for swimming by!",
+    email: "Email me",
+    cv: "Download CV",
+    footer: "Made with curiosity and a lot of tentacles.",
   },
   a11y: {
     language: "Language",
@@ -85,10 +102,20 @@ const es: UI = {
   projects: {
     kicker: "01 / trabajo seleccionado",
     heading: "Cosas que he construido",
+    problem: "Problema y contexto",
+    role: "Mi rol",
+    decisions: "Decisiones técnicas",
+    stack: "Tecnologías",
+    architecture: "Arquitectura",
+    repo: "Repositorio",
+    demo: "Demo en vivo",
   },
   experience: {
     kicker: "02 / el viaje",
     heading: "Dónde he trabajado",
+    responsibilities: "Responsabilidades",
+    contributions: "Aportes",
+    present: "Actualidad",
   },
   about: {
     kicker: "03 / más allá del código",
@@ -116,6 +143,11 @@ const es: UI = {
   contact: {
     kicker: "04 / fin de la inmersión",
     heading: "Construyamos algo juntos",
+    text: "Llegaste al fondo del mar. Si tienes una idea, un puesto o simplemente una pregunta, escríbeme.",
+    bubble: "¡gracias por nadar hasta acá!",
+    email: "Escríbeme",
+    cv: "Descargar CV",
+    footer: "Hecho con curiosidad y muchos tentáculos.",
   },
   a11y: {
     language: "Idioma",
