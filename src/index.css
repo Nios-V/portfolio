@@ -21,6 +21,18 @@
       opacity: 0;
     }
   }
+
+  --animate-cue: cue 1.8s ease-in-out infinite;
+
+  @keyframes cue {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
 }
 
 @layer base {

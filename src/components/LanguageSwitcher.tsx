@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
             aria-label={option.name}
             aria-pressed={active}
             onClick={() => setLang(option.value)}
-            className={`rounded-full px-2.5 py-1 transition-colors focus-visible:outline-secondary focus-visible:outline-neutral-100 ${
+            className={`rounded-full px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-secondary ${
               active
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"

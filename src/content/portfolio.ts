@@ -9,6 +9,7 @@ export const profile = {
   github: "https://github.com/Nios-V",
   linkedin: "https://www.linkedin.com/in/nicolascaceresparra/",
   handle: "~/nicolas",
+  tools: ["TypeScript", "React", "Angular", "Node.js", ".NET", "Go", "PostgreSQL", "Docker"],
 };
 
 export type UI = typeof en;
@@ -38,6 +39,21 @@ const en = {
   about: {
     kicker: "03 / beyond the code",
     heading: "A little about me",
+    background:
+      "I'm a software engineer who likes the whole journey of a product: from a messy problem on a whiteboard to code running quietly in production.",
+    labels: {
+      approach: "How I solve problems",
+      interests: "Engineering interests",
+      tools: "Tools I enjoy",
+      explore: "Want to explore",
+      looking: "What I'm looking for",
+    },
+    approach:
+      "I try to understand the problem before reaching for a solution. I like small steps, honest trade-offs, and leaving code a bit clearer than I found it.",
+    interests: ["Distributed systems", "Developer tooling", "Real-time collaboration"],
+    explore: ["Rust", "Local-first software", "Applied machine learning"],
+    looking:
+      "A team that cares about craft and people, where I can own meaningful problems and keep learning.",
   },
   contact: {
     kicker: "04 / end of the dive",
@@ -47,6 +63,7 @@ const en = {
     language: "Language",
     menu: "Open menu",
     close: "Close menu",
+    external: "opens in a new tab",
   },
 };
 
@@ -76,6 +93,25 @@ const es: UI = {
   about: {
     kicker: "03 / más allá del código",
     heading: "Un poco sobre mí",
+    background:
+      "Soy ingeniero de software y me gusta todo el recorrido de un producto: desde un problema desordenado en una pizarra hasta código funcionando tranquilo en producción.",
+    labels: {
+      approach: "Cómo resuelvo problemas",
+      interests: "Intereses técnicos",
+      tools: "Herramientas que disfruto",
+      explore: "Quiero explorar",
+      looking: "Qué estoy buscando",
+    },
+    approach:
+      "Intento entender el problema antes de buscar una solución. Me gustan los pasos chicos, los trade-offs honestos y dejar el código un poco más claro de lo que lo encontré.",
+    interests: [
+      "Sistemas distribuidos",
+      "Herramientas para desarrolladores",
+      "Colaboración en tiempo real",
+    ],
+    explore: ["Rust", "Software local-first", "Machine learning aplicado"],
+    looking:
+      "Un equipo al que le importen el oficio y las personas, donde pueda hacerme cargo de problemas relevantes y seguir aprendiendo.",
   },
   contact: {
     kicker: "04 / fin de la inmersión",
@@ -85,6 +121,7 @@ const es: UI = {
     language: "Idioma",
     menu: "Abrir menú",
     close: "Cerrar menú",
+    external: "se abre en una nueva pestaña",
   },
 };
 
