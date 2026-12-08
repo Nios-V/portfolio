@@ -6,8 +6,12 @@ export function HomeSection() {
   const { t } = useI18n();
 
   return (
-    <section id="home" className="flex min-h-svh items-end px-5 pt-28 pb-16 md:px-10 md:pb-20">
-      <div className="mx-auto w-full max-w-7xl">
+    <section
+      id="home"
+      className="flex min-h-svh items-end px-5 pt-28 pb-16 md:px-10 md:pb-20 relative"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-tr from-background via-background/30 to-transparent" />
+      <div className="mx-auto w-full max-w-7xl relative">
         <p className="mb-3 font-mono text-sm text-muted-foreground">{t.home.kicker}</p>
         <h1 className="font-display text-6xl leading-[0.88] font-semibold tracking-tighter sm:text-7xl md:text-[8.5rem]">
           {profile.name.split(" ").map((word) => (

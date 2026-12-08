@@ -61,3 +61,25 @@
     }
   }
 }
+
+/* Colors of the ASCII octopus, from the darkest shadow to the brightest highlight */
+@layer components {
+  .tone-0 {
+    color: oklch(0.36 0.08 28);
+  }
+  .tone-1 {
+    color: oklch(0.48 0.12 30);
+  }
+  .tone-2 {
+    color: oklch(0.6 0.15 33);
+  }
+  .tone-3 {
+    color: oklch(0.7 0.13 37);
+  }
+  .tone-4 {
+    color: oklch(0.8 0.08 45);
+  }
+  .tone-5 {
+    color: oklch(0.95 0.01 85);
+  }
+}

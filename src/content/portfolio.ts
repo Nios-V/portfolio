@@ -81,6 +81,7 @@ const en = {
     menu: "Open menu",
     close: "Close menu",
     external: "opens in a new tab",
+    octopus: "An animated ASCII art octopus that follows you through the site",
   },
 };
 
@@ -154,6 +155,7 @@ const es: UI = {
     menu: "Abrir menú",
     close: "Cerrar menú",
     external: "se abre en una nueva pestaña",
+    octopus: "Un pulpo ASCII animado que te acompaña por el sitio",
   },
 };
 

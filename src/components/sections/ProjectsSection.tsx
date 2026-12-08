@@ -35,7 +35,10 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
         <p className="mt-5 text-lg leading-relaxed text-foreground/85">{project.summary[lang]}</p>
         <ul aria-label={t.projects.stack} className="mt-6 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
-            <li key={tech} className="rounded-full bg-card px-3 py-1 font-mono text-xs text-secondary">
+            <li
+              key={tech}
+              className="rounded-full bg-card px-3 py-1 font-mono text-xs text-secondary"
+            >
               {tech}
             </li>
           ))}

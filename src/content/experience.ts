@@ -33,7 +33,7 @@ export const experience: Job[] = [
   },
   {
     company: "Megamedia",
-    role: { en: "Junior Software Engineer", es: "Ingeniero de Software Junior" },
+    role: { en: "Programmer Analyst", es: "Analista Programador" },
     start: "2024",
     end: "2026",
     responsibilities: {
