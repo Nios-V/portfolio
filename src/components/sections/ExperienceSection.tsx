@@ -29,7 +29,7 @@ function JobItem({ job }: { job: Job }) {
         className="absolute top-2 -left-[5px] size-2.5 rounded-full bg-primary ring-4 ring-background"
       />
       <p className="font-mono text-xs tracking-[0.2em] text-secondary uppercase">
-        {job.start} — {job.end ?? t.experience.present}
+        {job.start === job.end ? job.start : `${job.start} — ${job.end ?? t.experience.present}`}
       </p>
       <h3 className="mt-2 font-display text-3xl font-semibold tracking-tight">{job.role[lang]}</h3>
       <p className="font-mono text-sm text-muted-foreground">@ {job.company}</p>
@@ -37,14 +37,16 @@ function JobItem({ job }: { job: Job }) {
         <List label={t.experience.responsibilities} items={job.responsibilities[lang]} />
         <List label={t.experience.contributions} items={job.contributions[lang]} />
       </div>
-      <p className="mt-5 font-mono text-xs text-muted-foreground">
-        {job.stack.map((tech, i) => (
-          <span key={tech}>
-            {i > 0 && <span className="text-primary"> / </span>}
-            {tech}
-          </span>
-        ))}
-      </p>
+      {job.stack.length > 0 && (
+        <p className="mt-5 font-mono text-xs text-muted-foreground">
+          {job.stack.map((tech, i) => (
+            <span key={tech}>
+              {i > 0 && <span className="text-primary"> / </span>}
+              {tech}
+            </span>
+          ))}
+        </p>
+      )}
     </li>
   );
 }
