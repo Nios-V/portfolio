@@ -1,6 +1,6 @@
 import { smoothstep } from "@/components/octopus/paint";
 
-type Point = [number, number];
+export type Point = [number, number];
 
 // Everything is drawn in this space; the renderer scales it to the character grid.
 export const ART_WIDTH = 1376;
@@ -94,31 +94,35 @@ function evenJoints(curve: Point[]) {
   return { xs, ys, length };
 }
 
+// Builds an arm whose rest pose follows the given points. `seed` gives each arm its own
+// speed, timing and strength.
+export function createArm(points: Point[], width: number, seed: number): Arm {
+  const { xs, ys, length } = evenJoints(smoothCurve(points));
+  // Add up how much the last part of the arm turns: the sign says which way the tip curls.
+  let turn = 0;
+  for (let b = Math.floor(BONES * 0.6); b < BONES - 2; b++) {
+    const ax = xs[b + 1] - xs[b];
+    const ay = ys[b + 1] - ys[b];
+    const bx = xs[b + 2] - xs[b + 1];
+    const by = ys[b + 2] - ys[b + 1];
+    turn += ax * by - ay * bx;
+  }
+  return {
+    restX: xs,
+    restY: ys,
+    x: Float32Array.from(xs),
+    y: Float32Array.from(ys),
+    length,
+    width,
+    side: turn > 0 ? 1 : -1,
+    speed: 0.55 + ((seed * 0.37) % 0.5),
+    phase: seed * 2.1,
+    amplitude: 0.8 + ((seed * 0.53) % 0.5),
+  };
+}
+
 export function createArms(): Arm[] {
-  return TRACES.map((trace, i) => {
-    const { xs, ys, length } = evenJoints(smoothCurve([ROOT, ...trace]));
-    // Add up how much the last part of the arm turns: the sign says which way the tip curls.
-    let turn = 0;
-    for (let b = Math.floor(BONES * 0.6); b < BONES - 2; b++) {
-      const ax = xs[b + 1] - xs[b];
-      const ay = ys[b + 1] - ys[b];
-      const bx = xs[b + 2] - xs[b + 1];
-      const by = ys[b + 2] - ys[b + 1];
-      turn += ax * by - ay * bx;
-    }
-    return {
-      restX: xs,
-      restY: ys,
-      x: Float32Array.from(xs),
-      y: Float32Array.from(ys),
-      length,
-      width: WIDTHS[i],
-      side: turn > 0 ? 1 : -1,
-      speed: 0.55 + ((i * 0.37) % 0.5),
-      phase: i * 2.1,
-      amplitude: 0.8 + ((i * 0.53) % 0.5),
-    };
-  });
+  return TRACES.map((trace, i) => createArm([ROOT, ...trace], WIDTHS[i], i));
 }
 
 // Whip-like motion. Bends are added up joint by joint along the arm:

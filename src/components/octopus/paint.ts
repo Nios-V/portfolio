@@ -30,3 +30,10 @@ export function fillCircle(
   ctx.fillStyle = fill;
   ctx.fill();
 }
+
+// The 2D drawing context of a canvas; every browser this site supports has one.
+export function context(canvas: HTMLCanvasElement, options?: CanvasRenderingContext2DSettings) {
+  const ctx = canvas.getContext("2d", options);
+  if (!ctx) throw new Error("Canvas 2D is not available");
+  return ctx;
+}
