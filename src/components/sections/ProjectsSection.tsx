@@ -24,7 +24,7 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
   const { t, lang } = useI18n();
 
   return (
-    <article className="grid gap-10 border-t border-border pt-10 md:grid-cols-12 md:gap-12">
+    <article className="grid grid-cols-1 gap-10 border-t border-border pt-10 md:grid-cols-12 md:gap-12">
       <header className="md:col-span-5">
         <p className="font-mono text-xs text-muted-foreground">
           <span className="text-primary">{String(number).padStart(2, "0")}</span> — {project.year}
@@ -49,7 +49,7 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
         </div>
       </header>
 
-      <div className="grid gap-8 sm:grid-cols-2 md:col-span-7">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:col-span-7">
         <Block label={t.projects.problem}>
           <p>{project.problem[lang]}</p>
         </Block>
