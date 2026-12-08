@@ -1,5 +1,5 @@
 import { drawArm } from "@/components/octopus/arms";
-import { createBody } from "@/components/octopus/body";
+import { createBody, type Gaze } from "@/components/octopus/body";
 import { toAscii } from "@/components/octopus/ascii";
 import { CELL_ASPECT, PARTS_X, PARTS_Y } from "@/components/octopus/glyphs";
 import { context } from "@/components/octopus/paint";
@@ -17,7 +17,7 @@ const MOTION = 1.2;
 export type Renderer = {
   cols: number;
   rows: number;
-  render: (time: number) => string;
+  render: (time: number, gaze: Gaze) => string;
 };
 
 export function createRenderer(glyphs: string[], cols: number): Renderer {
@@ -39,7 +39,7 @@ export function createRenderer(glyphs: string[], cols: number): Renderer {
   const sceneCtx = context(scene, { willReadFrequently: true });
   const armCtx = context(armLayer);
 
-  function paint(time: number) {
+  function paint(time: number, gaze: Gaze) {
     poseArms(arms, time, MOTION);
     for (const ctx of [sceneCtx, armCtx]) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -50,13 +50,14 @@ export function createRenderer(glyphs: string[], cols: number): Renderer {
     const [back, ...front] = DRAW_ORDER;
     drawArm(sceneCtx, arms[back], body.isNear);
     sceneCtx.drawImage(body.layer, 0, 0);
+    body.drawEye(sceneCtx, gaze);
     for (const a of front) drawArm(armCtx, arms[a], body.isNear);
     sceneCtx.setTransform(1, 0, 0, 1, 0, 0);
     sceneCtx.drawImage(armLayer, 0, 0);
   }
 
-  function render(time: number) {
-    paint(time);
+  function render(time: number, gaze: Gaze) {
+    paint(time, gaze);
     const pixels = sceneCtx.getImageData(0, 0, scene.width, scene.height).data;
     return toAscii(pixels, cols, rows, glyphs);
   }

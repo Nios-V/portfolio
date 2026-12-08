@@ -12,7 +12,12 @@ const OUTLINE: Point[] = [
   [1126, 406], [1046, 396], [986, 372], [934, 382], [878, 394], [824, 372], [790, 322],
 ];
 
-const EYE: Point = [872, 236];
+// Where the eye is, in the art's space.
+export const EYE: Point = [872, 236];
+
+// Where the eye looks (-1 to 1 on each axis, 0 is straight ahead) and how open it is
+// (1 = open, 0 = closed).
+export type Gaze = { x: number; y: number; open: number };
 
 // How close to the body counts as "near" it, in pixels.
 const NEAR = 30;
@@ -57,13 +62,15 @@ function glow(
   ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
 }
 
-function drawEye(ctx: CanvasRenderingContext2D) {
+// The eye is drawn on every frame, over the body, so it can look around and blink.
+function drawEye(ctx: CanvasRenderingContext2D, gaze: Gaze) {
   const [x, y] = EYE;
-  glow(ctx, x, y, 62, 0.42, 0.9); // soft raised socket
+  ctx.save();
   ctx.beginPath();
   ctx.ellipse(x, y, 33, 31, 0, 0, Math.PI * 2);
   ctx.fillStyle = gray(0.12); // dark ring
   ctx.fill();
+  ctx.clip(); // the rest stays inside the eye
   const iris = ctx.createRadialGradient(x - 8, y - 10, 0, x - 8, y - 10, 34);
   iris.addColorStop(0, gray(0.72));
   iris.addColorStop(1, gray(0.52));
@@ -72,9 +79,19 @@ function drawEye(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = iris;
   ctx.fill();
   ctx.beginPath();
-  ctx.roundRect(x - 20, y - 5, 40, 9, 4); // horizontal slit pupil
+  ctx.roundRect(x - 20 + gaze.x * 10, y - 5 + gaze.y * 8, 40, 9, 4); // horizontal slit pupil
   ctx.fillStyle = gray(0.06);
   ctx.fill();
+  // The eyelid: skin that slides down from the top, with a dark edge.
+  if (gaze.open < 1) {
+    const top = y - 32;
+    const edge = top + 66 * (1 - gaze.open);
+    ctx.fillStyle = gray(0.3);
+    ctx.fillRect(x - 34, top, 68, edge - top);
+    ctx.fillStyle = gray(0.12);
+    ctx.fillRect(x - 34, edge - 4, 68, 5);
+  }
+  ctx.restore();
 }
 
 export type Body = {
@@ -82,6 +99,7 @@ export type Body = {
   layer: HTMLCanvasElement;
   // Whether a point is inside the body or close to its edge.
   isNear: (x: number, y: number) => boolean;
+  drawEye: (ctx: CanvasRenderingContext2D, gaze: Gaze) => void;
 };
 
 export function createBody(): Body {
@@ -115,12 +133,12 @@ export function createBody(): Body {
     const light = size > 0.85 ? 0.66 : size > 0.45 ? 0.44 : 0.12;
     fillCircle(ctx, x, y, 1.5 + size * 4, gray(light)); // speckles on the skin
   }
-  drawEye(ctx);
+  glow(ctx, EYE[0], EYE[1], 62, 0.42, 0.9); // soft raised socket around the eye
   ctx.restore();
 
   hit.lineWidth = NEAR * 2;
   const isNear = (x: number, y: number) =>
     hit.isPointInPath(outline, x, y) || hit.isPointInStroke(outline, x, y);
 
-  return { layer, isNear };
+  return { layer, isNear, drawEye };
 }

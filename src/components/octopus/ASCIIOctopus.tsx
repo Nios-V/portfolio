@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
+import { EYE, type Gaze } from "@/components/octopus/body";
 import { buildGlyphTable, CELL_ASPECT } from "@/components/octopus/glyphs";
 import { createRenderer, type Renderer } from "@/components/octopus/renderer";
+import { ART_HEIGHT, ART_WIDTH } from "@/components/octopus/skeleton";
 import { useI18n } from "@/lib/i18n";
 
 const FONT = '"JetBrains Mono", ui-monospace, monospace';
@@ -8,6 +10,12 @@ const FRAME_MS = 1000 / 30;
 
 // Fewer characters on phones, so each one stays big enough to see.
 const columnsFor = (viewportWidth: number) => (viewportWidth < 768 ? 90 : 180);
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+// The eye straight ahead and open, for people who prefer less motion.
+const STILL: Gaze = { x: 0, y: 0, open: 1 };
+// A blink takes this long, half closing and half opening.
+const BLINK_MS = 200;
 
 export function ASCIIOctopus() {
   const { t } = useI18n();
@@ -31,6 +39,41 @@ export function ASCIIOctopus() {
       art.style.fontSize = `${Math.min(byHeight, byWidth)}px`;
     };
     window.addEventListener("resize", fit);
+
+    // Where the eye wants to look: at the pointer while it moves, otherwise somewhere at
+    // random now and then. The eye moves part of the way there each frame, so it glides.
+    const target = { x: 0, y: 0 };
+    const look = { x: 0, y: 0 };
+    let lastPointer = -Infinity;
+    let nextGlance = 0;
+    const onPointerMove = (event: PointerEvent) => {
+      const box = art.getBoundingClientRect();
+      const eyeX = box.left + (box.width * EYE[0]) / ART_WIDTH;
+      const eyeY = box.top + (box.height * EYE[1]) / ART_HEIGHT;
+      target.x = clamp((event.clientX - eyeX) / (window.innerWidth / 3), -1, 1);
+      target.y = clamp((event.clientY - eyeY) / (window.innerHeight / 3), -1, 1);
+      lastPointer = event.timeStamp;
+    };
+    window.addEventListener("pointermove", onPointerMove);
+    let nextBlink = 2000;
+    let blinkStart = -Infinity;
+
+    const gazeAt = (now: number): Gaze => {
+      if (now - lastPointer > 3000 && now > nextGlance) {
+        target.x = (Math.random() * 2 - 1) * 0.8;
+        target.y = (Math.random() * 2 - 1) * 0.5;
+        nextGlance = now + 1500 + Math.random() * 3000;
+      }
+      look.x += (target.x - look.x) * 0.3;
+      look.y += (target.y - look.y) * 0.3;
+      if (now > nextBlink) {
+        blinkStart = now;
+        nextBlink = now + 2500 + Math.random() * 4000;
+      }
+      // 1 (open) before and after a blink, 0 (closed) halfway through it.
+      const open = Math.min(1, Math.abs((now - blinkStart) / (BLINK_MS / 2) - 1));
+      return { x: look.x, y: look.y, open };
+    };
 
     // The characters are measured with the real font, so wait until it has loaded.
     document.fonts
@@ -58,7 +101,9 @@ export function ASCIIOctopus() {
 
       // Nothing to draw yet, nobody can see it, or it should stay still and is already drawn.
       if (!renderer || opacity === 0 || (reduceMotion && drawn)) return;
-      art.innerHTML = renderer.render(reduceMotion ? 0 : now / 1000);
+      art.innerHTML = reduceMotion
+        ? renderer.render(0, STILL)
+        : renderer.render(now / 1000, gazeAt(now));
       drawn = true;
     };
     frame = requestAnimationFrame(tick);
@@ -67,6 +112,7 @@ export function ASCIIOctopus() {
       cancelled = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", fit);
+      window.removeEventListener("pointermove", onPointerMove);
     };
   }, []);
 
